@@ -17,10 +17,19 @@ class portOpt:
         self.meanReturns = returns[self.tiker].mean().values*252
         self.assetnum = len(self.tiker)
         self.rfRate = riskfreeRate
+        #weight constraints
+        self.Wvector = np.ones(self.assetnum) / self.assetnum
+        self.bound = tuple((0,1) for _ in range(self.assetnum))
     #equation functions
     def portVariance(self, weights):
         return float(weights @ self.cov @ weights)
     def portReturn(self, weights):
         return float(weights @ self.meanReturns)
+    def portVolatility(self, weights):
+        return float(np.sqrt(self.portVariance(weights)))
+    def portMinimize(self):
+        constraint = ({'type': 'eq', 'fun':lambda w:np.sum(w) -1})
+        result = minimize(self.portVolatility, x0=self.Wvector, method="SLSQP", bounds=self.bound, constraints = constraint)
+        return result.x
 test = portOpt(.05)
-print(test.meanReturns)
+print(test.portMinimize())
