@@ -1,1 +1,24 @@
-/.myvenv
+# Python virtual environments
+.venv/
+.venv_*/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# macOS files
+.DS_Store
+
+# IDE settings
+.vscode/
+
+# Environment variables and secrets
+.env
+
+# Temporary files
+*.log
